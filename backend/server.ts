@@ -49,3 +49,42 @@ server.get("/data", async (request, response) => {
     response.status(500).send(error);
   }
 });
+
+//POST Route to add a clothing item to the DB
+server.post("/data", async (request, response) => {
+  const {
+    id,
+    name,
+    image,
+    fit,
+    category,
+    size,
+    color,
+    description,
+    price,
+    quantity,
+    itemQuantity,
+  } = request.body;
+  const newArticle = new ClothesItem({
+    id,
+    name,
+    image,
+    fit,
+    category,
+    size,
+    color,
+    description,
+    price,
+    quantity,
+    itemQuantity,
+  });
+  try {
+    await newArticle.save();
+    response.status(200).send({
+      message: `The new item with id ${id} has been added successfully`,
+    });
+  } catch (error) {
+    console.log(error);
+    response.status(500).send(error);
+  }
+});
