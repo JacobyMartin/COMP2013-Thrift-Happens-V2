@@ -88,3 +88,33 @@ server.post("/data", async (request, response) => {
     response.status(500).send(error);
   }
 });
+
+//DELETE route to delete one clothes article by id
+server.delete("/data/:id", async (request, response) => {
+  const id = Number(request.params.id); //because params will convert the id to a string we had to reconvert it to a number
+  //to abide by the model schema
+  try {
+    await ClothesItem.findOneAndDelete({ id });
+    response
+      .status(200)
+      .send({ message: `Item with id: ${id} has been successfully deleted` });
+  } catch (error) {
+    console.log(error);
+    response.status(500).send(error);
+  }
+});
+
+//PATCH route to edit one clothes article by id
+server.patch("/data/:id", async (request, response) => {
+  const id = Number(request.params.id);
+  const clothesArticle = request.body;
+  try {
+    await ClothesItem.findOneAndUpdate({ id }, { ...clothesArticle });
+    response
+      .status(200)
+      .send({ message: `Item with id ${id} has been successfully updated` });
+  } catch (error) {
+    console.log(error);
+    response.status(500).send(error);
+  }
+});
