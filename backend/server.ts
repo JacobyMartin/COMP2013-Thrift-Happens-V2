@@ -125,9 +125,18 @@ server.patch(
   requireAdmin,
   async (request, response) => {
     const id = Number(request.params.id);
+    console.log(id);
     const clothesArticle = request.body;
     try {
-      await ClothesItem.findOneAndUpdate({ id }, { ...clothesArticle });
+      const patchedItem = await ClothesItem.findOneAndUpdate(
+        { id },
+        { ...clothesArticle },
+      );
+      if (!patchedItem) {
+        return response
+          .status(400)
+          .send({ message: `Item with id ${id} was not found` });
+      }
       response
         .status(200)
         .send({ message: `Item with id ${id} has been successfully updated` });

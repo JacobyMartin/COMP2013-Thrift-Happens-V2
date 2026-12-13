@@ -1,10 +1,11 @@
 import type { ClothingProduct } from "../data/data";
-import type { ItemsContainerProps, ItemsQuantity } from "./ThriftHappensApp";
+import type { ItemsContainerProps } from "../types/authTypes";
 import ItemCard from "./ItemCard";
 
 export default function ItemsContainer({
   products,
-  itemsQuantity,
+  mode,
+  itemsQuantity = [],
   handleAdjustQuantityCounter,
   handleAddToCheckout,
   handleDeleteItem,
@@ -13,15 +14,16 @@ export default function ItemsContainer({
   return (
     <div className="ItemsContainer">
       {products.map((product: ClothingProduct) => {
-        const itemQuantityObj: ItemsQuantity = itemsQuantity.find(
+        const itemQuantityObj = itemsQuantity.find(
           (item) => item.id === product.id,
-        ) || { id: -1, userQuantity: 0, remainQuantity: 0 };
+        );
         return (
           <ItemCard
             key={product.id}
             {...product}
-            itemQuantity={itemQuantityObj.userQuantity}
-            remainQuantity={itemQuantityObj.remainQuantity}
+            mode={mode}
+            itemQuantity={itemQuantityObj?.userQuantity ?? 0}
+            remainQuantity={itemQuantityObj?.remainQuantity ?? product.quantity}
             handleAdjustQuantityCounter={handleAdjustQuantityCounter}
             handleAddToCheckout={handleAddToCheckout}
             handleDeleteItem={handleDeleteItem}
